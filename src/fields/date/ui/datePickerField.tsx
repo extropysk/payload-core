@@ -30,6 +30,10 @@ export const DatePickerField: React.FC<Props> = ({
   const lng = useLng()
   const { value = defaultValue, setValue, errorMessage, showError } = useFieldType({ path })
 
+  // Payload passes the read-only state of a custom field component (from the field config or
+  // a missing update permission) in `admin.readOnly`, not as a `readOnly` prop
+  const isReadOnly = readOnly || !!admin?.readOnly
+
   const appearance = admin?.date?.pickerAppearance ?? 'dayOnly'
   const displayFormat = DATE_FORMATS[appearance][lng]
 
@@ -49,7 +53,7 @@ export const DatePickerField: React.FC<Props> = ({
 
   const onChange = useCallback(
     (incomingDate: Date) => {
-      if (readOnly) return
+      if (isReadOnly) return
 
       let value: null | string = null
       if (incomingDate) {
@@ -62,14 +66,14 @@ export const DatePickerField: React.FC<Props> = ({
 
       setValue(value)
     },
-    [readOnly, setValue, tz],
+    [isReadOnly, setValue, tz],
   )
 
   return (
     <div
       className={classNames('field-type', 'date', 'custom-date-picker', {
         error: showError && errorMessage,
-        'read-only': readOnly,
+        'read-only': isReadOnly,
       })}
     >
       <Label htmlFor={path} label={label} required={required} />
@@ -81,7 +85,7 @@ export const DatePickerField: React.FC<Props> = ({
         errorMessage={showError ? errorMessage : undefined}
         onChange={onChange}
         path={path}
-        readOnly={readOnly}
+        readOnly={isReadOnly}
         required={required}
         showError={showError}
         value={displayedValue}
