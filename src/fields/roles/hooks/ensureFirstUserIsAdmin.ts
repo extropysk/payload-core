@@ -15,12 +15,16 @@ export const ensureFirstUserIsAdmin =
   async ({ operation, req, value }) => {
     const { payload } = req
     if (operation === 'create') {
-      const { totalDocs } = await payload.count({
+      // a find, not a count: MongoDB refuses a count without a filter inside a transaction
+      const { docs } = await payload.find({
         collection: 'users',
+        depth: 0,
+        limit: 1,
         overrideAccess: true,
+        pagination: false,
         req,
       })
-      if (totalDocs === 0) {
+      if (docs.length === 0) {
         // if `admin` not in array of values, add it
         if (!(value || []).includes(guard.getAdminRole())) {
           return [...(value || []), guard.getAdminRole()]
