@@ -394,8 +394,10 @@
   resolved "https://registry.yarnpkg.com/@eslint/js/-/js-8.44.0.tgz#961a5903c74139390478bdc808bcde3fc45ab7af"
   integrity sha512-Ag+9YM4ocKQx9AarydN0KY2j0ErMHNIocPDrVo8zAE44xLTjEtz81OdR68/cydGtk6m6jDb5Za3r2useMzYmSw==
 
-"@extropysk/express-core@file:../express-core":
-  version "1.0.0"
+"@extropysk/express-core@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@extropysk/express-core/-/express-core-2.0.0.tgz#da47b31623966b33602bfcc031e5296d95581ef5"
+  integrity sha512-B2DmEVp7hW6H0Zq5NX8tQsTG6a2XXZ9SO3g04BC2OFIsFxntZbXJth5jqGNCA3lNLrXr5SgvIXsa73bGJkEv0g==
   dependencies:
     uid "^2.0.2"
     lru-cache "^11.2.2"
