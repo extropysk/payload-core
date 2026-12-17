@@ -31,7 +31,6 @@
   "scripts": {
     "build": "rimraf dist && tsc -p tsconfig.build.json && copyfiles -u 1 \"src/**/*.css\" dist/",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run src",
     "lint": "eslint src",
     "lint:fix": "eslint --fix --ext .ts,.tsx src"
   },
@@ -78,8 +77,7 @@
     "react-dom": "^19.0.0",
     "rimraf": "^6.0.1",
     "semantic-release": "^24.2.3",
-    "typescript": "^5.7.3",
-    "vitest": "^2.1.8"
+    "typescript": "^5.7.3"
   },
   "files": [
     "dist"
