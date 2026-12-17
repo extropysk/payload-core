@@ -1,6 +1,6 @@
-import type { Field, FieldBase } from 'payload/types'
-import { translate } from '../../translations'
-import { Label } from '../../types'
+import type { Field, FieldBase } from 'payload'
+import { translate } from '../../translations/index.js'
+import { Label } from '../../types.js'
 
 interface Options {
   label?: Label

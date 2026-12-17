@@ -1,6 +1,6 @@
-import type { Condition, Field } from 'payload/types'
-import { decryptField, encryptField } from './hooks/crypto'
-import { Label } from '../../types'
+import type { Condition, Field } from 'payload'
+import { decryptField, encryptField } from './hooks/crypto.js'
+import { Label } from '../../types.js'
 
 interface Options {
   aesKey: string

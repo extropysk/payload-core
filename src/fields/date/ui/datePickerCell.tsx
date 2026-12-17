@@ -1,11 +1,13 @@
-import type { Props } from 'payload/components/views/Cell'
-import type { ConditionalDateProps } from 'payload/dist/admin/components/elements/DatePicker/types'
+'use client'
 
+import type { DefaultCellComponentProps } from 'payload'
+
+import { useTranslation } from '@payloadcms/ui'
 import { format } from 'date-fns'
 import { cs, enUS, sk } from 'date-fns/locale'
 import React, { useMemo } from 'react'
-import { useLng } from '../../../hooks'
-import { DATE_FORMATS } from '../../../translations'
+
+import { type DateClientProps, fromUtc, getDateFormat } from './shared.js'
 
 const LOCALE_MAP = {
   cz: cs,
@@ -13,33 +15,23 @@ const LOCALE_MAP = {
   sk,
 } as const
 
-type Args = {
-  pickerAppearance: ConditionalDateProps['pickerAppearance']
-  tz?: 'UTC'
+type Props = DateClientProps & DefaultCellComponentProps
+
+export const DatePickerCell: React.FC<Props> = ({ cellData, pickerAppearance, tz }) => {
+  const { i18n } = useTranslation()
+  const lng = i18n.language
+
+  const displayedValue = useMemo(() => {
+    if (typeof cellData !== 'string') return null
+    return tz === 'UTC' ? fromUtc(cellData) : new Date(cellData)
+  }, [tz, cellData])
+
+  if (!displayedValue) return null
+
+  const dateLocale = LOCALE_MAP[lng as keyof typeof LOCALE_MAP] ?? enUS
+  return (
+    <span>
+      {format(displayedValue, getDateFormat(pickerAppearance, lng), { locale: dateLocale })}
+    </span>
+  )
 }
-
-export const datePickerCell =
-  ({ pickerAppearance, tz }: Args): React.FC<Props> =>
-  props => {
-    const lng = useLng()
-    const { cellData } = props
-
-    const displayedValue = useMemo(() => {
-      if (typeof cellData !== 'string') return null
-
-      if (tz === 'UTC') {
-        const utcDate = new Date(cellData)
-        const offset = utcDate.getTimezoneOffset() * 60 * 1000
-        return new Date(utcDate.getTime() + offset)
-      } else {
-        return new Date(cellData)
-      }
-    }, [tz, cellData])
-
-    if (!displayedValue) return null
-
-    const dateFormat = DATE_FORMATS[pickerAppearance ?? 'dayOnly']
-    const formatPattern = dateFormat[lng] || dateFormat.en
-    const dateLocale = LOCALE_MAP[lng] || enUS
-    return <span>{format(displayedValue, formatPattern, { locale: dateLocale })}</span>
-  }

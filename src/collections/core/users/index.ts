@@ -1,10 +1,10 @@
-import type { Access, CollectionConfig } from 'payload/types'
+import type { Access, CollectionConfig } from 'payload'
 
-import { translate } from '../../../translations'
+import { translate } from '../../../translations/index.js'
 
-import { loginAfterCreate } from './hooks/loginAfterCreate'
+import { loginAfterCreate } from './hooks/loginAfterCreate.js'
 import { Guard } from '@extropysk/express-core'
-import { rolesField } from '../../../fields/roles'
+import { rolesField } from '../../../fields/roles/index.js'
 
 interface Args {
   guard: Guard
@@ -41,7 +41,7 @@ export const users = ({ guard, roles, group }: Args): CollectionConfig => {
     auth: {
       cookies: {
         secure: true,
-        sameSite: 'lax',
+        sameSite: 'Lax',
       },
     },
     fields: [

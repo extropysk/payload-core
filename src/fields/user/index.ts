@@ -1,7 +1,7 @@
-import type { Field, FieldHook } from 'payload/types'
+import type { Field, FieldHook } from 'payload'
 
 import { getIdFromObject } from '@extropysk/express-core'
-import { populateUser } from './hooks/populateUser'
+import { populateUser } from './hooks/populateUser.js'
 
 const onBeforeChange: FieldHook = ({ req: { user }, value }) => {
   if (value) return value

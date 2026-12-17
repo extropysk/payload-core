@@ -1,96 +1,93 @@
-import type { DateTimeInputProps } from 'payload/dist/admin/components/forms/field-types/DateTime/Input'
-import type { DateField } from 'payload/types'
+'use client'
 
-import classNames from 'classnames'
-import { DateTimeInput, Label, useFieldType } from 'payload/components/forms'
+import type { DateFieldClientProps } from 'payload'
+
+import {
+  DatePicker,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  useField,
+  useTranslation,
+} from '@payloadcms/ui'
 import React, { useCallback, useMemo } from 'react'
-import { useLng } from '../../../hooks'
-import { DATE_FORMATS } from '../../../translations'
 
-import './styles.scss'
-import { toUtc } from '../../../utils'
+import { toUtc } from '../../../utils/date.js'
+import type { PickerAppearance } from '../../../translations/index.js'
+import { type DateClientProps, fromUtc, getDateFormat } from './shared.js'
 
-interface Props extends DateTimeInputProps {
-  admin: DateField['admin']
-  custom?: {
-    tz?: 'UTC'
-  }
-}
+type DatePickerProps = React.ComponentProps<typeof DatePicker>
+import './styles.css'
 
-export const DatePickerField: React.FC<Props> = ({
-  admin,
-  defaultValue,
-  label,
-  path,
-  readOnly,
-  required,
-  custom,
-  ...rest
-}) => {
-  const lng = useLng()
-  const { value = defaultValue, setValue, errorMessage, showError } = useFieldType({ path })
+type Props = DateClientProps & DateFieldClientProps
 
-  // Payload passes the read-only state of a custom field component (from the field config or
-  // a missing update permission) in `admin.readOnly`, not as a `readOnly` prop
-  const isReadOnly = readOnly || !!admin?.readOnly
+/**
+ * A date field that shows the date in the format of the UI language and, with `tz: 'UTC'`,
+ * stores the picked wall-clock time as UTC.
+ */
+export const DatePickerField: React.FC<Props> = ({ field, path: pathFromProps, readOnly, tz }) => {
+  const { admin, label, localized, required } = field
+  const { i18n } = useTranslation()
 
-  const appearance = admin?.date?.pickerAppearance ?? 'dayOnly'
-  const displayFormat = DATE_FORMATS[appearance][lng]
+  const { disabled, path, setValue, showError, value } = useField<string>({
+    potentiallyStalePath: pathFromProps,
+  })
 
-  const tz = custom?.tz
+  const isReadOnly = Boolean(readOnly || disabled || admin?.readOnly)
+  // admin.date is a union keyed by pickerAppearance; read it as the props the picker takes
+  const date = admin?.date as
+    | (DatePickerProps & { pickerAppearance?: PickerAppearance | 'default' })
+    | undefined
+  const appearance = date?.pickerAppearance
+  const displayFormat = getDateFormat(
+    appearance === 'default' ? 'dayAndTime' : appearance,
+    i18n.language,
+  )
 
   const displayedValue = useMemo(() => {
     if (!value) return value
-
-    if (tz === 'UTC') {
-      const utcDate = new Date(value)
-      const offset = utcDate.getTimezoneOffset() * 60 * 1000
-      return new Date(utcDate.getTime() + offset).toISOString()
-    } else {
-      return value
-    }
+    return tz === 'UTC' ? fromUtc(value).toISOString() : value
   }, [tz, value])
 
   const onChange = useCallback(
-    (incomingDate: Date) => {
+    (incomingDate: Date | null) => {
       if (isReadOnly) return
 
-      let value: null | string = null
+      let next: null | string = null
       if (incomingDate) {
-        if (tz === 'UTC') {
-          value = toUtc(incomingDate).toISOString()
-        } else {
-          value = incomingDate.toISOString()
-        }
+        next = tz === 'UTC' ? toUtc(incomingDate).toISOString() : incomingDate.toISOString()
       }
 
-      setValue(value)
+      setValue(next)
     },
     [isReadOnly, setValue, tz],
   )
 
   return (
     <div
-      className={classNames('field-type', 'date', 'custom-date-picker', {
-        error: showError && errorMessage,
-        'read-only': isReadOnly,
-      })}
+      className={[
+        'field-type',
+        'date-time-field',
+        'custom-date-picker',
+        showError && 'date-time-field--has-error',
+        isReadOnly && 'read-only',
+      ]
+        .filter(Boolean)
+        .join(' ')}
     >
-      <Label htmlFor={path} label={label} required={required} />
-      <DateTimeInput
-        datePickerProps={{
-          ...admin?.date,
-          displayFormat,
-        }}
-        errorMessage={showError ? errorMessage : undefined}
-        onChange={onChange}
-        path={path}
-        readOnly={isReadOnly}
-        required={required}
-        showError={showError}
-        value={displayedValue}
-        {...rest}
-      />
+      <FieldLabel label={label} localized={localized} path={path} required={required} />
+      <div className="field-type__wrap">
+        <FieldError path={path} showError={showError} />
+        <DatePicker
+          {...date}
+          displayFormat={displayFormat}
+          onChange={onChange}
+          placeholder={typeof admin?.placeholder === 'string' ? admin.placeholder : undefined}
+          readOnly={isReadOnly}
+          value={displayedValue ?? undefined}
+        />
+      </div>
+      <FieldDescription description={admin?.description} path={path} />
     </div>
   )
 }

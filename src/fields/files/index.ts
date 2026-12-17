@@ -1,7 +1,7 @@
-import type { Field } from 'payload/types'
+import type { Field } from 'payload'
 
-import { mediaField } from '../media'
-import { translate } from '../../translations'
+import { mediaField } from '../media/index.js'
+import { translate } from '../../translations/index.js'
 
 interface Options {
   label?: Record<string, string> | string

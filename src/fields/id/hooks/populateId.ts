@@ -1,5 +1,5 @@
-import type { FieldHook } from 'payload/types'
-import { createId } from '../../../utils'
+import type { FieldHook } from 'payload'
+import { createId } from '../../../utils/index.js'
 
 export const populateId: FieldHook = async ({ operation, value, data }) => {
   if (operation === 'create') {

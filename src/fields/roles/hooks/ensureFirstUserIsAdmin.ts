@@ -1,5 +1,5 @@
-import { Guard } from '@extropysk/express-core'
-import type { FieldHook } from 'payload/types'
+import type { Guard } from '@extropysk/express-core'
+import type { FieldHook } from 'payload'
 
 interface Args {
   guard: Guard
@@ -13,15 +13,14 @@ interface Args {
 export const ensureFirstUserIsAdmin =
   ({ guard }: Args): FieldHook =>
   async ({ operation, req, value }) => {
-    const { payload, locale } = req
+    const { payload } = req
     if (operation === 'create') {
-      const users = await payload.find({
+      const { totalDocs } = await payload.count({
         collection: 'users',
-        depth: 0,
-        limit: 0,
-        locale,
+        overrideAccess: true,
+        req,
       })
-      if (users.totalDocs === 0) {
+      if (totalDocs === 0) {
         // if `admin` not in array of values, add it
         if (!(value || []).includes(guard.getAdminRole())) {
           return [...(value || []), guard.getAdminRole()]

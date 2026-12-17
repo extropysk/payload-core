@@ -1,43 +1,46 @@
-import type { FeatureProvider } from '@payloadcms/richtext-lexical'
+import type { FeatureProviderServer } from '@payloadcms/richtext-lexical'
 
 import {
   AlignFeature,
-  BlockQuoteFeature,
-  BoldTextFeature,
-  CheckListFeature,
+  BlockquoteFeature,
+  BoldFeature,
+  ChecklistFeature,
   HeadingFeature,
   HorizontalRuleFeature,
   IndentFeature,
-  InlineCodeTextFeature,
-  ItalicTextFeature,
+  InlineCodeFeature,
+  InlineToolbarFeature,
+  ItalicFeature,
   LinkFeature,
   OrderedListFeature,
   ParagraphFeature,
   RelationshipFeature,
-  StrikethroughTextFeature,
-  SubscriptTextFeature,
-  SuperscriptTextFeature,
-  UnderlineTextFeature,
+  StrikethroughFeature,
+  SubscriptFeature,
+  SuperscriptFeature,
+  UnderlineFeature,
   UnorderedListFeature,
   UploadFeature,
 } from '@payloadcms/richtext-lexical'
 
-export const defaultPublicDemoFeatures: FeatureProvider[] = [
+// The same features as with Lexical 0.11 under Payload 2 (renamed in Payload 3), plus the
+// inline toolbar that Lexical 0.11 showed by default.
+export const defaultPublicDemoFeatures: FeatureProviderServer<any, any, any>[] = [
   // Text formatting
-  BoldTextFeature(),
-  ItalicTextFeature(),
-  UnderlineTextFeature(),
-  StrikethroughTextFeature(),
-  SubscriptTextFeature(),
-  SuperscriptTextFeature(),
-  InlineCodeTextFeature(),
+  BoldFeature(),
+  ItalicFeature(),
+  UnderlineFeature(),
+  StrikethroughFeature(),
+  SubscriptFeature(),
+  SuperscriptFeature(),
+  InlineCodeFeature(),
 
   // Basic blocks
   ParagraphFeature(),
   HeadingFeature({
     enabledHeadingSizes: ['h2', 'h3', 'h4', 'h5', 'h6'],
   }),
-  BlockQuoteFeature(),
+  BlockquoteFeature(),
 
   // Layout & alignment
   AlignFeature(),
@@ -47,7 +50,7 @@ export const defaultPublicDemoFeatures: FeatureProvider[] = [
   // Lists
   UnorderedListFeature(),
   OrderedListFeature(),
-  CheckListFeature(),
+  ChecklistFeature(),
 
   // Relationships & links
   LinkFeature({}),
@@ -55,4 +58,7 @@ export const defaultPublicDemoFeatures: FeatureProvider[] = [
 
   // Media
   UploadFeature(),
+
+  // Toolbar
+  InlineToolbarFeature(),
 ]

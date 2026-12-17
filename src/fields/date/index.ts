@@ -1,8 +1,7 @@
-import type { DateField, Field, FieldHook, Validate } from 'payload/types'
+import type { DateField, Field, FieldHook, Validate } from 'payload'
 
-import { datePickerCell } from './ui/datePickerCell'
-import { DatePickerField } from './ui/datePickerField'
-import { Label } from '../../types'
+import type { Label } from '../../types.js'
+import type { DateClientProps } from './ui/shared.js'
 
 interface Options {
   admin?: DateField['admin']
@@ -19,6 +18,7 @@ interface Options {
   tz?: 'UTC'
   validate?: Validate
 }
+
 export const dateField = ({
   name,
   admin = {},
@@ -28,22 +28,37 @@ export const dateField = ({
   required,
   validate,
   tz,
-}: Options): Field => ({
-  name,
-  type: 'date',
-  custom: {
+}: Options): Field => {
+  const pickerAppearance = admin.date?.pickerAppearance
+  const clientProps: DateClientProps = {
+    pickerAppearance: pickerAppearance === 'default' ? 'dayAndTime' : pickerAppearance,
     tz,
-  },
-  admin: {
-    ...admin,
-    components: {
-      Cell: datePickerCell({ pickerAppearance: admin.date?.pickerAppearance, tz }),
-      Field: DatePickerField,
+  }
+
+  return {
+    name,
+    type: 'date',
+    custom: {
+      tz,
     },
-  },
-  defaultValue,
-  hooks,
-  label,
-  required,
-  validate,
-})
+    admin: {
+      ...admin,
+      components: {
+        ...admin.components,
+        Cell: {
+          path: '@extropysk/payload-core/client#DatePickerCell',
+          clientProps,
+        },
+        Field: {
+          path: '@extropysk/payload-core/client#DatePickerField',
+          clientProps,
+        },
+      },
+    },
+    defaultValue,
+    hooks,
+    label,
+    required,
+    validate: validate as DateField['validate'],
+  }
+}

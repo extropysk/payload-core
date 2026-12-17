@@ -1,25 +1,18 @@
 {
   "compilerOptions": {
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
-    "resolveJsonModule": true,
-    "target": "es6",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "outDir": "./dist",
-    "allowJs": true,
-    "module": "commonjs",
-    "moduleResolution": "node",
-    "sourceMap": true,
-    "jsx": "react",
+    "rootDir": "./src",
+    "jsx": "react-jsx",
     "esModuleInterop": true,
     "declaration": true,
-    "declarationDir": "./dist",
+    "sourceMap": true,
     "skipLibCheck": true,
     "strict": true,
+    "noEmit": false
   },
-  "include": [
-    "src/**/*",
-  ],
+  "include": ["src/**/*"]
 }
