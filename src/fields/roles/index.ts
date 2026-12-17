@@ -1,8 +1,8 @@
-import type { Field } from 'payload/types'
-import { translate } from '../../translations'
-import { Label } from '../../types'
+import type { Field } from 'payload'
+import { translate } from '../../translations/index.js'
+import { Label } from '../../types.js'
 import { Guard } from '@extropysk/express-core'
-import { ensureFirstUserIsAdmin } from './hooks/ensureFirstUserIsAdmin'
+import { ensureFirstUserIsAdmin } from './hooks/ensureFirstUserIsAdmin.js'
 
 interface Options {
   guard: Guard

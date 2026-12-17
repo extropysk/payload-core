@@ -1,7 +1,5 @@
-import _ from 'lodash'
-
-import en from './en.json'
-import sk from './sk.json'
+import { en } from './en.js'
+import { sk } from './sk.js'
 
 export const translations = {
   en,
@@ -10,17 +8,26 @@ export const translations = {
 
 export type Lng = keyof typeof translations
 
+export const DEFAULT_LNG: Lng = 'en'
+
+const get = (object: unknown, path: string[]): unknown =>
+  path.reduce<unknown>(
+    (value, key) =>
+      value && typeof value === 'object' ? (value as Record<string, unknown>)[key] : undefined,
+    object,
+  )
+
+/** Returns the label of `key` (for example `fields:email.label`) in every language. */
 export const translate = (key: string) => {
   const languages = Object.keys(translations) as Lng[]
 
   const path = key.replace(':', '.').split('.')
   return languages.reduce((acc, lng) => {
-    acc[lng] = _.get(translations[lng], path, key)
+    const value = get(translations[lng], path)
+    acc[lng] = typeof value === 'string' ? value : key
     return acc
   }, {} as Record<string, string>)
 }
-
-export const DEFAULT_LNG = 'en'
 
 export const DATE_FORMATS = {
   dayAndTime: {
@@ -49,3 +56,5 @@ export const DATE_FORMATS = {
     sk: 'MMM',
   },
 } as const
+
+export type PickerAppearance = Exclude<keyof typeof DATE_FORMATS, 'default'>

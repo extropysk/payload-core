@@ -1,16 +1,16 @@
-import type { FeatureProvider } from '@payloadcms/richtext-lexical'
-import type { RichTextField } from 'payload/types'
+import type { FeatureProviderServer } from '@payloadcms/richtext-lexical'
+import type { RichTextField } from 'payload'
 
 import { ParagraphFeature, UploadFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 
-import { defaultPublicDemoFeatures } from './defaultFeatures'
-import deepMerge from '../../utils/object'
-import { link } from '../link'
+import deepMerge from '../../utils/object.js'
+import { link } from '../link/index.js'
+import { defaultPublicDemoFeatures } from './defaultFeatures.js'
 
 type RichText = (
   overrides?: Partial<RichTextField>,
   additions?: {
-    features?: FeatureProvider[]
+    features?: FeatureProviderServer<any, any, any>[]
   },
 ) => RichTextField
 
@@ -28,7 +28,7 @@ export const richText: RichText = (
       admin: {
         disableListColumn: true,
         disableListFilter: true,
-      } as any,
+      },
       editor: lexicalEditor({
         features: () => [
           ...[...defaultPublicDemoFeatures, ...(additions.features || [])],

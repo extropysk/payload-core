@@ -1,6 +1,6 @@
-import type { Field } from 'payload/types'
-import deepMerge from '../../utils/object'
-import { formatSlug } from './hooks/formatSlug'
+import type { Field } from 'payload'
+import deepMerge from '../../utils/object.js'
+import { formatSlug } from './hooks/formatSlug.js'
 
 type Slug = (fieldToUse?: string, overrides?: Partial<Field>) => Field
 

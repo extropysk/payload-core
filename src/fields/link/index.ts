@@ -1,5 +1,5 @@
-import type { Field } from 'payload/types'
-import deepMerge from '../../utils/object'
+import type { Field } from 'payload'
+import deepMerge from '../../utils/object.js'
 
 export const appearanceOptions = {
   default: {

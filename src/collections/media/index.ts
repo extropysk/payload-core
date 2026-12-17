@@ -1,16 +1,18 @@
-import type { CollectionConfig } from 'payload/types'
+import type { CollectionConfig } from 'payload'
 
+import { Action, type Guard } from '@extropysk/express-core'
 import path from 'path'
 
-import { Action, Guard } from '@extropysk/express-core'
-import { translate } from '../../translations'
+import { translate } from '../../translations/index.js'
 
 interface Args {
   guard: Guard
   group: string
+  /** Where files are stored without a storage adapter. Defaults to `<cwd>/media`. */
+  staticDir?: string
 }
 
-export const media = ({ guard, group }: Args): CollectionConfig => ({
+export const media = ({ guard, group, staticDir }: Args): CollectionConfig => ({
   slug: 'media',
   access: {
     create: guard.checkPermission(group, Action.CREATE),
@@ -42,6 +44,7 @@ export const media = ({ guard, group }: Args): CollectionConfig => ({
       },
     },
     mimeTypes: ['image/*'],
-    staticDir: path.resolve(__dirname, '../../../../media'),
+    staticDir: staticDir ?? path.resolve(process.cwd(), 'media'),
   },
+  versions: false,
 })

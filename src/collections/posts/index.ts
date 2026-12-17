@@ -1,14 +1,14 @@
-import type { AccessResult } from 'payload/config'
-import type { CollectionConfig } from 'payload/types'
+import type { AccessResult } from 'payload'
+import type { CollectionConfig } from 'payload'
 
 import { Action, Guard } from '@extropysk/express-core'
-import { translate } from '../../translations'
-import { filesField } from '../../fields/files'
-import { richText } from '../../fields/richText'
-import { dateField } from '../../fields'
-import { populatePublishedAt } from './hooks/populatePublishedAt'
-import { populatedUserField, userField } from '../../fields/user'
-import { slugField } from '../../fields/slug'
+import { translate } from '../../translations/index.js'
+import { filesField } from '../../fields/files/index.js'
+import { richText } from '../../fields/richText/index.js'
+import { dateField } from '../../fields/index.js'
+import { populatePublishedAt } from './hooks/populatePublishedAt.js'
+import { populatedUserField, userField } from '../../fields/user/index.js'
+import { slugField } from '../../fields/slug/index.js'
 
 interface Args {
   guard: Guard
@@ -68,7 +68,7 @@ export const posts = ({ guard, group }: Args): CollectionConfig => ({
               access: {
                 read: ({ req, doc }): boolean => {
                   // is detail view
-                  return !!req.params?.id || !doc?.id
+                  return !!req.routeParams?.id || !doc?.id
                 },
               },
             }),

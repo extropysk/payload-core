@@ -1,4 +1,4 @@
-import type { FieldHook } from 'payload/types'
+import type { FieldHook } from 'payload'
 
 export const populatePublishedAt: FieldHook = ({ operation, value }) => {
   if (operation === 'create' || operation === 'update') {

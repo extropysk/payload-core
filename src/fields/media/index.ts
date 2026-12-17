@@ -1,5 +1,5 @@
-import type { Field, FieldBase } from 'payload/types'
-import { translate } from '../../translations'
+import type { Field, FieldBase } from 'payload'
+import { translate } from '../../translations/index.js'
 
 interface Options extends Pick<FieldBase, 'access'> {
   label?: Record<string, string> | string

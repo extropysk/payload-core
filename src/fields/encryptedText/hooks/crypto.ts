@@ -1,5 +1,5 @@
-import type { FieldHook } from 'payload/types'
-import { decrypt, encrypt } from '../../../utils'
+import type { FieldHook } from 'payload'
+import { decrypt, encrypt } from '../../../utils/index.js'
 
 export const decryptField =
   (aesKey: string): FieldHook =>
